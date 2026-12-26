@@ -1,26 +1,66 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #000000;
+  --foreground: #ffffff;
+  --accent-green-dark: #2d5226;
+  --accent-green: #518135;
+  --accent-green-light: #67914e;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-gilroy), Arial, sans-serif;
+  --font-serif: var(--font-machine), Georgia, serif;
+  --font-mono: var(--font-jetbrains-mono), monospace;
+  --font-signature: var(--font-comforter-brush), cursive;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scrollbar-width: none;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  font-synthesis: none;
+  font-kerning: normal;
+}
+
+::selection {
+  background-color: var(--accent-green);
+  color: #ffffff;
+}
+
+::-moz-selection {
+  background-color: var(--accent-green);
+  color: #ffffff;
+}
+
+img,
+video,
+picture {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
 }
