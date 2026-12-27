@@ -7,6 +7,7 @@ import {
   RiLinkedinBoxFill,
   RiTwitterXFill,
 } from "@remixicon/react";
+import { getLenisInstance, setJumpTarget } from "@/lib/scrollLock";
 
 function BoxGuides({ group, showBottomHorizontal = true }) {
   return (
@@ -44,6 +45,33 @@ function BoxGuides({ group, showBottomHorizontal = true }) {
 }
 
 export default function About({ mediaRef }) {
+  const handleOpenContact = () => {
+    window.dispatchEvent(new CustomEvent("open-contact-modal"));
+  };
+
+  const handleProjectsClick = (e) => {
+    if (
+      e.defaultPrevented ||
+      e.button !== 0 ||
+      e.metaKey ||
+      e.ctrlKey ||
+      e.shiftKey ||
+      e.altKey
+    ) {
+      return;
+    }
+    const target = document.getElementById("projects");
+    if (!target) return;
+    e.preventDefault();
+    setJumpTarget("projects", 1300);
+    const lenis = getLenisInstance();
+    if (lenis) lenis.scrollTo(target, { duration: 1.15 });
+    else target.scrollIntoView();
+    if (window.location.hash !== "#projects") {
+      window.history.pushState(null, "", "/#projects");
+    }
+  };
+
   return (
     <section className="relative h-full w-full bg-white text-black overflow-hidden flex flex-col justify-center px-6 md:px-10 lg:px-12 pt-20 pb-8 md:pt-24 md:pb-10">
       {/* Main 2-column About grid (65% showcase media / 30% bio) */}
@@ -109,32 +137,32 @@ export default function About({ mediaRef }) {
             />
             <BoxGuides group="bio" showBottomHorizontal={false} />
 
-            {/* shortcut: placeholder email URL, replace with real email when ready */}
-            <div className="relative z-10 space-y-0 text-sm lg:text-[15px] leading-[1.48] text-black font-normal max-w-[36ch]">
+            <div className="relative z-10 text-[13px] sm:text-sm xl:text-[15px] leading-[1.48] text-black font-normal max-w-[42ch]">
               <p data-about-para>
-                I&apos;m Rahul, a Software engineer helping startups ship
-                faster, better-built interfaces.
-              </p>
-              <p data-about-para>
-                I design and build websites and products for early-stage teams,
-                from branding and UI to the final code. I&apos;m currently open
-                to new projects.
-              </p>
-              <p data-about-para>
-                Want to see more? Browse my{" "}
+                I&apos;m Rahul, a Full-Stack Developer who enjoys turning ideas
+                into useful, well-crafted digital products. I design and build
+                web applications, interactive experiences, and tools that solve
+                real problems, from shaping the product experience to writing
+                the code behind it. I&apos;m also exploring AI engineering and
+                building at the intersection of web and AI. Currently, I&apos;m
+                open to new opportunities and collaborations. Want to see what
+                I&apos;ve been building? Explore my{" "}
                 <Link
                   href="/#projects"
+                  onClick={handleProjectsClick}
                   className="underline underline-offset-2 hover:opacity-65 transition-opacity"
                 >
-                  experiments
+                  projects
                 </Link>
-                , or say hello by{" "}
-                <a
-                  href="mailto:hello@rahuljha.dev"
-                  className="underline underline-offset-2 hover:opacity-65 transition-opacity"
+                , or say hello via{" "}
+                <button
+                  type="button"
+                  aria-haspopup="dialog"
+                  onClick={handleOpenContact}
+                  className="inline p-0 border-0 bg-transparent text-inherit underline underline-offset-2 hover:opacity-65 transition-opacity cursor-pointer focus-visible:outline-2 focus-visible:outline-black focus-visible:outline-offset-2"
                 >
                   email
-                </a>{" "}
+                </button>{" "}
                 or on{" "}
                 <a
                   href="https://x.com/rahul_3rj"
@@ -148,7 +176,7 @@ export default function About({ mediaRef }) {
               </p>
             </div>
 
-            <div className="relative z-10 mt-7 flex items-end justify-between gap-4">
+            <div className="relative z-10 mt-6 lg:mt-7 flex items-end justify-between gap-4">
               <div className="flex items-center gap-4 text-black">
                 <a
                   data-bio-social

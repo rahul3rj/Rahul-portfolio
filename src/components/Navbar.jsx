@@ -224,6 +224,7 @@ export default function Navbar() {
               aria-expanded={open}
               aria-controls="mobile-nav"
               aria-label="Toggle navigation menu"
+              data-sound={open ? "back" : "click"}
               className="md:hidden inline-flex h-9 w-9 flex-col items-center justify-center gap-1.5 border border-white/25 text-white"
             >
               <span

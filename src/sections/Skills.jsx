@@ -414,6 +414,9 @@ function SkillTileButton({ item, isActive, onSelect }) {
 
 export default function Skills() {
   const sectionRef = useRef(null);
+  const scaleBoxRef = useRef(null);
+  const scaleStageRef = useRef(null);
+  const rackRef = useRef(null);
   const inspectorCardRef = useRef(null);
   const inspectorTlRef = useRef(null);
   const hasMountedRef = useRef(false);
@@ -500,6 +503,87 @@ export default function Skills() {
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
+    let isUnmounted = false;
+    const sectionEl = sectionRef.current;
+    const scaleBoxEl = scaleBoxRef.current;
+    const scaleStageEl = scaleStageRef.current;
+
+    const clearScaleStyles = () => {
+      if (scaleStageEl) {
+        scaleStageEl.style.transform = "";
+        scaleStageEl.style.transformOrigin = "";
+      }
+      if (scaleBoxEl) {
+        scaleBoxEl.style.height = "";
+      }
+      if (sectionEl) {
+        sectionEl.style.paddingTop = "";
+        sectionEl.style.paddingBottom = "";
+      }
+    };
+
+    const updateScale = () => {
+      clearScaleStyles();
+      if (
+        window.innerWidth < 1024 ||
+        !sectionEl ||
+        !scaleBoxEl ||
+        !scaleStageEl
+      ) {
+        return;
+      }
+
+      const vh = window.innerHeight;
+      const MIN_TOP = 84;
+      const MIN_BOT = 24;
+      const MIN_PAD = MIN_TOP + MIN_BOT;
+      const DEFAULT_PAD = 128;
+
+      const naturalH = scaleStageEl.offsetHeight;
+      const rackW = rackRef.current ? rackRef.current.offsetWidth : 0;
+      const boxStyle = window.getComputedStyle(scaleBoxEl);
+      const padL = parseFloat(boxStyle.paddingLeft) || 0;
+      const padR = parseFloat(boxStyle.paddingRight) || 0;
+      const availableW = Math.max(1, scaleBoxEl.clientWidth - padL - padR);
+
+      const scaleX = rackW > availableW ? availableW / rackW : 1;
+      const needsVerticalScale = naturalH + MIN_PAD > vh;
+
+      if (!needsVerticalScale && scaleX >= 1) {
+        if (naturalH + DEFAULT_PAD <= vh) {
+          // Tall desktop viewport: preserve original 1x layout and spacing untouched.
+          return;
+        }
+        const extra = vh - naturalH;
+        sectionEl.style.paddingTop = `${Math.max(MIN_TOP, Math.round(extra * 0.62))}px`;
+        sectionEl.style.paddingBottom = `${Math.max(MIN_BOT, Math.round(extra * 0.38))}px`;
+        return;
+      }
+
+      const scaleY = needsVerticalScale ? (vh - MIN_PAD) / naturalH : 1;
+      const s = Math.max(0.62, Math.min(1, scaleY, scaleX));
+      scaleStageEl.style.transform = `scale(${s.toFixed(4)})`;
+      scaleStageEl.style.transformOrigin = "top center";
+      scaleBoxEl.style.height = `${Math.ceil(naturalH * s)}px`;
+      sectionEl.style.paddingTop = `${MIN_TOP}px`;
+      sectionEl.style.paddingBottom = `${MIN_BOT}px`;
+    };
+
+    const onResize = () => {
+      updateScale();
+      ScrollTrigger.refresh();
+    };
+
+    updateScale();
+    window.addEventListener("resize", onResize);
+
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => {
+        if (isUnmounted) return;
+        updateScale();
+        ScrollTrigger.refresh();
+      });
+    }
 
     const isReduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
@@ -649,7 +733,14 @@ export default function Skills() {
       };
     }, sectionRef);
 
-    return () => ctx.revert();
+    ScrollTrigger.refresh();
+
+    return () => {
+      isUnmounted = true;
+      window.removeEventListener("resize", onResize);
+      clearScaleStyles();
+      ctx.revert();
+    };
   }, []);
 
   const ActiveIcon = activeItem.Icon;
@@ -660,7 +751,14 @@ export default function Skills() {
       ref={sectionRef}
       className="relative z-20 min-h-[100svh] w-full bg-white text-black overflow-clip motion-reduce:rounded-t-[28px] flex flex-col items-center justify-center px-6 md:px-10 lg:px-8 xl:px-12 pt-20 pb-14 lg:pt-20 lg:pb-12"
     >
-      <div className="relative z-10 mx-auto w-full max-w-[1320px] shrink-0 lg:pr-6 xl:pr-8">
+      <div
+        ref={scaleBoxRef}
+        className="relative z-10 w-full flex justify-center lg:pr-6 xl:pr-8"
+      >
+        <div
+          ref={scaleStageRef}
+          className="relative w-full max-w-[1320px] shrink-0 origin-top"
+        >
         <span
           data-skill-label
           className="block text-center font-mono text-[11px] tracking-[0.06em] text-black/45 mb-3"
@@ -784,7 +882,10 @@ export default function Skills() {
         </div>
 
         {/* Stepped 4-row colored skill button rack snapped to a 21×4 modular grid (44px lg / 54px xl / 58px 2xl) */}
-        <div className="relative mt-6 lg:mt-6 mx-auto flex flex-wrap justify-center gap-2.5 lg:grid lg:w-fit lg:grid-cols-[repeat(21,44px)] lg:grid-rows-[repeat(4,44px)] xl:grid-cols-[repeat(21,54px)] xl:grid-rows-[repeat(4,54px)] 2xl:grid-cols-[repeat(21,58px)] 2xl:grid-rows-[repeat(4,58px)] lg:gap-0">
+        <div
+          ref={rackRef}
+          className="relative mt-6 lg:mt-6 mx-auto flex flex-wrap justify-center gap-2.5 lg:grid lg:w-fit lg:grid-cols-[repeat(21,44px)] lg:grid-rows-[repeat(4,44px)] xl:grid-cols-[repeat(21,54px)] xl:grid-rows-[repeat(4,54px)] 2xl:grid-cols-[repeat(21,58px)] 2xl:grid-rows-[repeat(4,58px)] lg:gap-0"
+        >
           {SKILLS.map((item) => (
             <div
               key={item.id}
@@ -844,6 +945,7 @@ export default function Skills() {
               )
             )}
           </div>
+        </div>
         </div>
       </div>
     </section>

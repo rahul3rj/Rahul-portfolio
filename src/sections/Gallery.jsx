@@ -4,7 +4,12 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { getJumpTarget, lockScrollToSection } from "@/lib/scrollLock";
+import {
+  getJumpTarget,
+  getLenisInstance,
+  lockScrollToSection,
+  setJumpTarget,
+} from "@/lib/scrollLock";
 
 const GalleryCanvas = dynamic(() => import("./GalleryCanvas"), { ssr: false });
 
@@ -102,6 +107,20 @@ export default function Gallery() {
     }
   };
 
+  const handleMobileNavigate = (targetId) => {
+    releaseScrollLockRef.current?.();
+    releaseScrollLockRef.current = null;
+    setJumpTarget(targetId, 1300);
+    const target = document.getElementById(targetId);
+    if (!target) return;
+    const lenis = getLenisInstance();
+    if (lenis) {
+      lenis.scrollTo(target, { duration: 1.05 });
+    } else {
+      target.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
   return (
     <section
       id="gallery"
@@ -161,6 +180,59 @@ export default function Gallery() {
             <span className="absolute -bottom-[3px] -left-[3px] h-[6px] w-[6px] bg-white" />
             <span className="absolute -bottom-[3px] -right-[3px] h-[6px] w-[6px] bg-white" />
           </div>
+        </div>
+
+        {/* Mobile-only navigation controls so touch dragging inside the 3D canvas never traps page scrolling */}
+        <div
+          onPointerDown={(e) => e.stopPropagation()}
+          className="absolute bottom-6 inset-x-0 z-30 flex items-center justify-center gap-3 px-6 md:hidden"
+        >
+          <button
+            type="button"
+            data-sound="back"
+            aria-label="Go to previous section"
+            onClick={() => handleMobileNavigate("projects")}
+            className="h-10 px-3.5 bg-black/85 border border-dashed border-white/30 active:border-white/75 text-white/80 font-mono text-[10px] uppercase tracking-[0.06em] inline-flex items-center gap-1.5 cursor-pointer select-none focus-visible:outline-2 focus-visible:outline-white"
+          >
+            <svg
+              aria-hidden="true"
+              width="12"
+              height="12"
+              viewBox="0 0 12 12"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.25"
+              strokeLinecap="square"
+            >
+              <path d="M6 10V2M2.5 5.5L6 2L9.5 5.5" />
+            </svg>
+            <span>PREV</span>
+          </button>
+
+          <button
+            type="button"
+            aria-label="Go to next section"
+            onClick={() => handleMobileNavigate("skills")}
+            className="h-10 px-5 bg-black/90 border border-dashed border-white/55 active:border-white text-white font-mono text-[10px] uppercase tracking-[0.08em] inline-flex items-center gap-2.5 cursor-pointer select-none focus-visible:outline-2 focus-visible:outline-white"
+          >
+            <span
+              aria-hidden="true"
+              className="block h-[5px] w-[5px] bg-[#518135] shrink-0"
+            />
+            <span>NEXT PAGE</span>
+            <svg
+              aria-hidden="true"
+              width="12"
+              height="12"
+              viewBox="0 0 12 12"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.25"
+              strokeLinecap="square"
+            >
+              <path d="M6 2V10M2.5 6.5L6 10L9.5 6.5" />
+            </svg>
+          </button>
         </div>
       </div>
     </section>

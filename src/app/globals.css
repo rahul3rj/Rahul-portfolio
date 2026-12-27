@@ -64,3 +64,16 @@ picture {
   -webkit-user-select: none;
   -webkit-user-drag: none;
 }
+
+@media (pointer: fine) {
+  html.custom-cursor-active,
+  html.custom-cursor-active * {
+    cursor: none !important;
+  }
+
+  html.custom-cursor-active object,
+  html.custom-cursor-active iframe,
+  html.custom-cursor-active embed {
+    cursor: auto !important;
+  }
+}

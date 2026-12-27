@@ -306,7 +306,7 @@ export default function SectionScrollbar() {
         <span
           ref={labelRef}
           aria-hidden="true"
-          className={`pointer-events-none select-none absolute top-0 right-[16px] font-sans font-bold text-[9px] tracking-[0.06em] uppercase [writing-mode:vertical-rl] rotate-180 leading-none whitespace-nowrap transition-colors duration-200 ${
+          className={`pointer-events-none select-none absolute top-0 right-[16px] font-sans font-normal text-[9px] tracking-[0.1em] uppercase [writing-mode:vertical-rl] rotate-180 leading-none whitespace-nowrap transition-colors duration-200 ${
             isReached ? "text-white" : "text-white/45"
           }`}
         >

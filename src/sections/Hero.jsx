@@ -180,7 +180,7 @@ export default function Hero({ pushRef, cardRef: externalCardRef, parallaxScaleR
       {/* z-10: top-left intro caption + teaser card (layer3 tips overlap its bottom edge) */}
       <div
         ref={cardRef}
-        className="absolute top-[15.5%] left-6 md:left-10 lg:left-12 z-10 w-[clamp(220px,20.7vw,380px)] [contain:layout_style]"
+        className="absolute top-[12%] sm:top-[13%] md:top-[15.5%] left-6 md:left-10 lg:left-12 z-10 w-[min(276px,calc(100vw-48px))] md:w-[clamp(220px,20.7vw,380px)] [contain:layout_style]"
       >
         <div className="flex items-start justify-between gap-3 mb-2">
           <p className="text-xs sm:text-[13px] lg:text-sm leading-[1.4] text-white/90 font-medium">
@@ -217,7 +217,7 @@ export default function Hero({ pushRef, cardRef: externalCardRef, parallaxScaleR
         >
           <div
             ref={layer3Ref}
-            className="pointer-events-none absolute left-[-24px] right-[-24px] bottom-[-14px] h-[82.5%] will-change-transform"
+            className="pointer-events-none absolute left-[-16px] right-[-16px] bottom-[-10px] h-[56%] sm:h-[62%] md:left-[-24px] md:right-[-24px] md:bottom-[-14px] md:h-[82.5%] will-change-transform"
           >
             <Image
               src="/hero/layer3.png"
@@ -235,7 +235,7 @@ export default function Hero({ pushRef, cardRef: externalCardRef, parallaxScaleR
         {/* z-30: layer2 portrait (stays pinned to bottom during scroll transition) */}
         <div
           ref={layer2Ref}
-          className="pointer-events-none absolute left-[-44px] right-[-12px] bottom-[-22px] h-[95.5%] z-30 will-change-transform"
+          className="pointer-events-none absolute inset-x-0 bottom-[-6px] h-[68%] sm:h-[74%] md:inset-x-auto md:left-[-44px] md:right-[-12px] md:bottom-[-22px] md:h-[95.5%] z-30 will-change-transform"
         >
           <Image
             src="/hero/layer2.png"
@@ -245,7 +245,7 @@ export default function Hero({ pushRef, cardRef: externalCardRef, parallaxScaleR
             preload
             fetchPriority="high"
             unoptimized
-            className="object-cover object-[68%_bottom] md:object-contain md:object-bottom"
+            className="object-cover object-[72%_bottom] md:object-contain md:object-bottom"
           />
         </div>
 
@@ -256,7 +256,7 @@ export default function Hero({ pushRef, cardRef: externalCardRef, parallaxScaleR
         >
           <div
             ref={layer1Ref}
-            className="pointer-events-none absolute left-[-32px] right-[-32px] bottom-[-18px] h-[80%] md:h-auto md:min-h-[80%] md:aspect-[2550/1512] md:bottom-[clamp(-36svh,calc(78.5svh_-_56.8vw_-_36px),-18px)] will-change-transform"
+            className="pointer-events-none absolute left-[-20px] right-[-20px] bottom-[-12px] h-[54%] sm:h-[60%] md:left-[-32px] md:right-[-32px] md:h-auto md:min-h-[80%] md:aspect-[2550/1512] md:bottom-[clamp(-36svh,calc(78.5svh_-_56.8vw_-_36px),-18px)] will-change-transform"
           >
             <Image
               src="/hero/layer1.png"
@@ -279,7 +279,7 @@ export default function Hero({ pushRef, cardRef: externalCardRef, parallaxScaleR
           <span
             ref={rahulRef}
             aria-hidden="true"
-            className="pointer-events-none absolute left-[3.8%] bottom-[2%] font-sans font-medium text-white text-[clamp(4.5rem,min(18.5vw,31.5svh),22rem)] leading-[0.82] tracking-[-0.03em]"
+            className="pointer-events-none absolute left-5 md:left-[3.8%] bottom-[3.5%] md:bottom-[2%] font-sans font-medium text-white text-[clamp(3.25rem,17vw,4.75rem)] md:text-[clamp(4.5rem,min(18.5vw,31.5svh),22rem)] leading-[0.82] tracking-[-0.03em]"
           >
             Rahul
           </span>
@@ -290,7 +290,7 @@ export default function Hero({ pushRef, cardRef: externalCardRef, parallaxScaleR
           ref={jhaRef}
           data-hero-jha
           aria-hidden="true"
-          className="pointer-events-none absolute right-[3.8%] bottom-[2%] z-50 pr-[0.04em] font-serif font-normal text-white mix-blend-difference text-[clamp(4.5rem,min(18.5vw,31.5svh),22rem)] leading-[0.82] tracking-[-0.02em]"
+          className="pointer-events-none absolute right-5 md:right-[3.8%] bottom-[3.5%] md:bottom-[2%] z-50 pr-[0.04em] font-serif font-normal text-white mix-blend-difference text-[clamp(3.25rem,17vw,4.75rem)] md:text-[clamp(4.5rem,min(18.5vw,31.5svh),22rem)] leading-[0.82] tracking-[-0.02em]"
         >
           Jha.
         </span>

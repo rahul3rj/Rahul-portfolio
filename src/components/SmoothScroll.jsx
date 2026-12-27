@@ -30,6 +30,16 @@ export default function SmoothScroll() {
     gsap.ticker.lagSmoothing(0);
 
     const onClick = (e) => {
+      if (
+        e.defaultPrevented ||
+        e.button !== 0 ||
+        e.metaKey ||
+        e.ctrlKey ||
+        e.shiftKey ||
+        e.altKey
+      ) {
+        return;
+      }
       const link = e.target.closest?.('a[href^="#"], a[href^="/#"]');
       if (!link) return;
       const href = link.getAttribute("href") || "";
@@ -45,13 +55,15 @@ export default function SmoothScroll() {
       e.preventDefault();
       setJumpTarget(id, 1300);
       lenis.scrollTo(target, { duration: 1.15 });
-      window.history.pushState(null, "", `/#${id}`);
+      if (window.location.hash !== `#${id}`) {
+        window.history.pushState(null, "", `/#${id}`);
+      }
     };
 
-    document.addEventListener("click", onClick);
+    document.addEventListener("click", onClick, true);
 
     return () => {
-      document.removeEventListener("click", onClick);
+      document.removeEventListener("click", onClick, true);
       gsap.ticker.remove(update);
       lenis.off("scroll", ScrollTrigger.update);
       lenis.destroy();

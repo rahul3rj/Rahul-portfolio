@@ -307,7 +307,10 @@ export default function HeroAboutTransition() {
       tl.to(
         heroCardRef.current,
         {
-          width: () => Math.min(window.innerWidth * 0.62, 920),
+          width: () =>
+            window.innerWidth < 768
+              ? Math.min(window.innerWidth - 48, 420)
+              : Math.min(window.innerWidth * 0.62, 920),
           ease: "power1.out",
           duration: 0.72,
         },
@@ -364,7 +367,7 @@ export default function HeroAboutTransition() {
         />
         <div
           ref={aboutSheetRef}
-          className="absolute inset-0 z-30 overflow-hidden bg-white motion-reduce:relative motion-reduce:inset-auto motion-reduce:min-h-[100svh]"
+          className="absolute inset-x-0 top-0 -bottom-[2px] z-30 overflow-hidden bg-white motion-reduce:relative motion-reduce:inset-auto motion-reduce:min-h-[100svh]"
         >
           <About mediaRef={aboutMediaRef} />
         </div>

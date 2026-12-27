@@ -520,9 +520,10 @@ function InfiniteGalleryScene({
     }
 
     // 2. Balanced focus bounds so every aspect ratio (1.252 -> 2.109) hugs cleanly inside the dotted selector box.
+    const isMobile = size.width < 768;
     const focusVp = viewport.getCurrentViewport(camera, [0, 0, FOCUS_Z]);
     const innerW = Math.min(
-      focusVp.width * 0.76,
+      focusVp.width * (isMobile ? 0.78 : 0.76),
       focusVp.height * 0.37 * BOX_ASPECT
     );
     const innerH = Math.min(focusVp.height * 0.4, innerW / BOX_ASPECT);
@@ -578,7 +579,8 @@ function InfiniteGalleryScene({
 
       const fitH = Math.min(innerH, innerW / item.aspect);
       const fitW = fitH * item.aspect;
-      const idleH = 1.18 * cell.scale;
+      const idleH =
+        (isMobile ? Math.min(1.18, innerH * 0.76) : 1.18) * cell.scale;
       const idleW = idleH * item.aspect;
 
       const width = idleW + (fitW - idleW) * focus;
@@ -687,10 +689,11 @@ function InfiniteGalleryScene({
       const activeFitH = Math.min(innerH, innerW / activeItem.aspect);
       const activeFitW = activeFitH * activeItem.aspect;
       const dragPad = s.isDragging && !isReduced ? 14 : 0;
+      const baseBoxPad = isMobile ? 14 : 18;
       const targetBoxW =
-        (activeFitW / focusVp.width) * size.width + 18 + dragPad;
+        (activeFitW / focusVp.width) * size.width + baseBoxPad + dragPad;
       const targetBoxH =
-        (activeFitH / focusVp.height) * size.height + 18 + dragPad;
+        (activeFitH / focusVp.height) * size.height + baseBoxPad + dragPad;
 
       const box = boxSizeRef.current;
       if (box.w === 0 || box.h === 0) {

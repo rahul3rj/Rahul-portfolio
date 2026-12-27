@@ -80,7 +80,7 @@ export default function Connect() {
     <section
       id="contact"
       ref={sectionRef}
-      className="relative z-20 -mt-px w-full bg-white text-black rounded-b-[28px] flex flex-col items-center justify-center text-center px-6 md:px-10 lg:px-12 py-28 sm:py-36 lg:py-44"
+      className="relative z-20 -mt-[2px] w-full bg-white text-black rounded-b-[28px] flex flex-col items-center justify-center text-center px-6 md:px-10 lg:px-12 py-28 sm:py-36 lg:py-44"
     >
       <div className="max-w-[900px] w-full">
         <span

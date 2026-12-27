@@ -153,6 +153,7 @@ function ProjectRow({
   return (
     <div
       ref={rowRef}
+      data-sound-hover-group
       onMouseEnter={onMouseEnter}
       className="relative overflow-hidden"
     >
@@ -291,6 +292,8 @@ export default function Projects() {
   const router = useRouter();
   const routerRef = useRef(router);
   const sectionRef = useRef(null);
+  const scaleBoxRef = useRef(null);
+  const scaleStageRef = useRef(null);
   const listWrapRef = useRef(null);
   const dotsFrameRef = useRef(null);
   const rowRefs = useRef([]);
@@ -311,11 +314,41 @@ export default function Projects() {
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
     let isUnmounted = false;
+    const sectionEl = sectionRef.current;
+    const scaleBoxEl = scaleBoxRef.current;
+    const scaleStageEl = scaleStageRef.current;
 
     const isReduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
     isReducedRef.current = isReduced;
+
+    const clearScaleStyles = () => {
+      if (scaleStageEl) {
+        scaleStageEl.style.width = "";
+        scaleStageEl.style.transform = "";
+        scaleStageEl.style.transformOrigin = "";
+      }
+      if (scaleBoxEl) {
+        scaleBoxEl.style.height = "";
+      }
+      if (sectionEl) {
+        sectionEl.style.paddingTop = "";
+        sectionEl.style.paddingBottom = "";
+      }
+    };
+
+    const computeMaxNaturalHeight = ({ collapsedHeights, expandedHeights }) => {
+      const eyebrowH = listWrapRef.current ? listWrapRef.current.offsetTop : 0;
+      const totalCollapsed = collapsedHeights.reduce((sum, h) => sum + h, 0);
+      let maxRowsH = 0;
+      for (let i = 0; i < collapsedHeights.length; i++) {
+        const candidate =
+          totalCollapsed - collapsedHeights[i] + expandedHeights[i];
+        if (candidate > maxRowsH) maxRowsH = candidate;
+      }
+      return eyebrowH + maxRowsH;
+    };
 
     const measureHeights = () => {
       const rows = rowRefs.current;
@@ -336,8 +369,55 @@ export default function Projects() {
     };
 
     const applyImmediateLayout = (targetIdx) => {
+      clearScaleStyles();
+
       const rows = rowRefs.current;
-      const measured = measureHeights();
+      let measured = measureHeights();
+
+      if (
+        window.innerWidth >= 1024 &&
+        scaleStageEl &&
+        scaleBoxEl &&
+        sectionEl
+      ) {
+        const vh = window.innerHeight;
+        const MIN_TOP = 86;
+        const MIN_BOT = 40;
+        const MIN_PAD = MIN_TOP + MIN_BOT;
+        const DEFAULT_PAD = 256;
+        let maxNaturalH = computeMaxNaturalHeight(measured);
+
+        if (maxNaturalH + DEFAULT_PAD <= vh) {
+          // Tall desktop viewport: leave original 1x spacing and styles untouched.
+        } else if (maxNaturalH + MIN_PAD <= vh) {
+          // Standard desktop viewport: keep native 1x scale with balanced vertical padding.
+          const extra = vh - maxNaturalH;
+          sectionEl.style.paddingTop = `${Math.max(MIN_TOP, Math.round(extra * 0.54))}px`;
+          sectionEl.style.paddingBottom = `${Math.max(MIN_BOT, Math.round(extra * 0.46))}px`;
+        } else {
+          // Laptop viewport: uniformly scale content with width compensation so all rows fit.
+          let s = Math.max(0.62, Math.min(1, (vh - MIN_PAD) / maxNaturalH));
+          scaleStageEl.style.width = `${(100 / s).toFixed(4)}%`;
+          measured = measureHeights();
+          maxNaturalH = computeMaxNaturalHeight(measured);
+          const refined = Math.max(
+            0.62,
+            Math.min(1, (vh - MIN_PAD) / maxNaturalH)
+          );
+          if (Math.abs(refined - s) > 0.002) {
+            s = refined;
+            scaleStageEl.style.width = `${(100 / s).toFixed(4)}%`;
+            measured = measureHeights();
+            maxNaturalH = computeMaxNaturalHeight(measured);
+          }
+          scaleStageEl.style.transform = `scale(${s.toFixed(4)})`;
+          scaleStageEl.style.transformOrigin = "top left";
+          scaleBoxEl.style.height = `${Math.ceil(maxNaturalH * s)}px`;
+          sectionEl.style.paddingTop = `${MIN_TOP}px`;
+          sectionEl.style.paddingBottom = `${MIN_BOT}px`;
+        }
+      }
+
       heightsRef.current = measured;
       const { collapsedHeights, expandedHeights } = measured;
       let targetTop = 0;
@@ -867,6 +947,8 @@ export default function Projects() {
       };
     }, sectionRef);
 
+    ScrollTrigger.refresh();
+
     return () => {
       isUnmounted = true;
       if (hoverTimerRef.current) {
@@ -879,6 +961,7 @@ export default function Projects() {
       }
       activateRowRef.current = null;
       window.removeEventListener("resize", onResize);
+      clearScaleStyles();
       ctx.revert();
     };
   }, []);
@@ -949,22 +1032,24 @@ export default function Projects() {
     <section
       id="projects"
       ref={sectionRef}
-      className="relative z-20 min-h-[100svh] w-full bg-white text-black overflow-clip motion-reduce:rounded-b-[28px] flex flex-col justify-center px-6 md:px-10 lg:px-12 pt-24 pb-28 md:pt-28 md:pb-32 lg:pb-36"
+      className="relative z-20 -mt-[2px] min-h-[100svh] w-full bg-white text-black overflow-clip motion-reduce:rounded-b-[28px] flex flex-col justify-center px-6 md:px-10 lg:px-12 pt-24 pb-28 md:pt-28 md:pb-32 lg:pb-36"
     >
       <div className="relative z-10 w-full lg:pr-10">
-        <span
-          data-proj-eyebrow
-          className="font-mono text-[11px] tracking-[0.06em] text-black/40 mb-3 inline-block w-fit"
-        >
-          [ What I have done ]
-        </span>
+        <div ref={scaleBoxRef} className="relative w-full">
+          <div ref={scaleStageRef} className="relative w-full origin-top-left">
+            <span
+              data-proj-eyebrow
+              className="font-mono text-[11px] tracking-[0.06em] text-black/40 mb-3 inline-block w-fit"
+            >
+              [ What I have done ]
+            </span>
 
-        <div
-          ref={listWrapRef}
-          onMouseMove={handleListMouseMove}
-          onMouseLeave={handleListMouseLeave}
-          className="relative"
-        >
+            <div
+              ref={listWrapRef}
+              onMouseMove={handleListMouseMove}
+              onMouseLeave={handleListMouseLeave}
+              className="relative"
+            >
           <span
             data-proj-index
             aria-hidden="true"
@@ -1037,6 +1122,8 @@ export default function Projects() {
                 </div>
               );
             })}
+          </div>
+            </div>
           </div>
         </div>
       </div>

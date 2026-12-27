@@ -188,6 +188,10 @@ export default function Footer() {
     };
   }, []);
 
+  const handleOpenContact = () => {
+    window.dispatchEvent(new CustomEvent("open-contact-modal"));
+  };
+
   return (
     <footer
       id="footer"
@@ -203,20 +207,22 @@ export default function Footer() {
       >
         <div className="relative h-full w-full">
           {/* Top 3-column links bar */}
-          <div className="relative z-40 w-full px-6 md:px-10 lg:px-14 pt-9 sm:pt-11 grid grid-cols-2 sm:grid-cols-3 items-start gap-y-5 gap-x-4">
-            <div>
+          <div className="relative z-40 w-full px-6 md:px-10 lg:px-14 pt-8 md:pt-11 grid grid-cols-2 md:grid-cols-3 items-start gap-y-6 md:gap-y-5 gap-x-4">
+            <div className="col-span-2 pb-5 border-b border-white/15 md:col-span-1 md:pb-0 md:border-0">
               <span className="block font-sans font-semibold text-xs uppercase tracking-[0.04em] text-white">
                 EMAIL
               </span>
-              <a
-                href="mailto:rahul9rj@gmail.com"
-                className="mt-1.5 inline-block font-sans text-xs font-medium text-white/95 underline underline-offset-[3px] decoration-white/60 hover:decoration-white transition-colors"
+              <button
+                type="button"
+                aria-haspopup="dialog"
+                onClick={handleOpenContact}
+                className="mt-1.5 inline-block p-0 border-0 bg-transparent font-sans text-xs font-medium text-white/95 underline underline-offset-[3px] decoration-white/60 hover:decoration-white transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
               >
                 rahul9rj@gmail.com
-              </a>
+              </button>
             </div>
 
-            <div className="sm:justify-self-center flex flex-col items-start gap-1.5">
+            <div className="md:justify-self-center flex flex-col items-start gap-2.5 md:gap-1.5">
               {SOCIAL_LINKS.map((item) => (
                 <FooterRollLink
                   key={item.label}
@@ -227,7 +233,7 @@ export default function Footer() {
               ))}
             </div>
 
-            <div className="sm:justify-self-end flex flex-col items-start gap-1.5">
+            <div className="justify-self-end md:justify-self-end flex flex-col items-end md:items-start gap-2.5 md:gap-1.5">
               {NAV_LINKS.map((item) => (
                 <FooterRollLink
                   key={item.label}
@@ -240,22 +246,22 @@ export default function Footer() {
           </div>
 
           {/* Flush bottom-anchored native 16:9 stage: zero stretch, zero bottom crop, full width */}
-          <div className="absolute inset-x-0 bottom-0 w-full aspect-[16/9]">
+          <div className="absolute inset-x-0 bottom-0 h-[360px] sm:h-[420px] md:h-auto md:w-full md:aspect-[16/9]">
             {/* Wordmark layer behind the transparent mossy log PNG */}
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 z-10"
             >
-              <span className="absolute left-[4.2%] bottom-[49.5%] font-sans font-normal text-white text-[16.8vw] leading-[0.82] tracking-[-0.03em]">
+              <span className="absolute left-5 bottom-[58%] text-[17.5vw] md:left-[4.2%] md:bottom-[49.5%] font-sans font-normal text-white md:text-[16.8vw] leading-[0.82] tracking-[-0.03em]">
                 Rahul
               </span>
-              <span className="absolute right-[4.2%] bottom-[49.5%] pr-[0.04em] font-serif font-normal text-white text-[16.8vw] leading-[0.82] tracking-[-0.02em]">
+              <span className="absolute right-5 bottom-[58%] text-[17.5vw] md:right-[4.2%] md:bottom-[49.5%] pr-[0.04em] font-serif font-normal text-white md:text-[16.8vw] leading-[0.82] tracking-[-0.02em]">
                 Jha<span className="text-[#518135]">.</span>
               </span>
             </div>
 
             {/* Foreground transparent PNG mossy log layered in front of the wordmarks */}
-            <div className="absolute inset-x-0 -bottom-[5.6%] h-full z-20">
+            <div className="absolute left-1/2 -translate-x-1/2 w-[170vw] max-w-none aspect-[16/9] -bottom-[20px] md:left-0 md:translate-x-0 md:inset-x-0 md:w-full md:aspect-auto md:-bottom-[5.6%] md:h-full z-20">
               <Image
                 src="/footer/footer_bg.png"
                 alt=""
@@ -299,7 +305,7 @@ export default function Footer() {
           </div>
 
           {/* Copyright hairline bar blended directly against the mossy floor via mix-blend-difference */}
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 z-40 mix-blend-difference px-6 md:px-10 lg:px-14 pb-7 sm:pb-8">
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 z-40 mix-blend-difference px-6 md:px-10 lg:px-14 pb-6 md:pb-8">
             <div className="border-t border-white/70 pt-3 flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] sm:text-[11px] tracking-[0.04em] text-white">
               <span>© 2026 All rights reserved.</span>
               <span>Designed &amp; built by Rahul</span>

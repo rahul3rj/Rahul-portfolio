@@ -4,6 +4,8 @@ import Navbar from "@/components/Navbar";
 import ContactModal from "@/components/ContactModal";
 import ProjectTransition from "@/components/ProjectTransition";
 import SmoothScroll from "@/components/SmoothScroll";
+import UiSoundEffects from "@/components/UiSoundEffects";
+import CustomCursor from "@/components/CustomCursor";
 import "./globals.css";
 
 const gilroy = localFont({
@@ -62,6 +64,8 @@ export default function RootLayout({ children }) {
       </head>
       <body className="min-h-full bg-black text-white font-sans flex flex-col">
         <SmoothScroll />
+        <UiSoundEffects />
+        <CustomCursor />
         <Navbar />
         <ContactModal />
         <ProjectTransition />

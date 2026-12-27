@@ -467,6 +467,7 @@ export default function ResumeView() {
         <footer className="mt-14 sm:mt-16 border-t border-black/12 pt-5 flex flex-wrap items-center justify-between gap-4 font-mono text-[11px] tracking-[0.04em] text-black/55">
           <Link
             href="/"
+            data-sound="back"
             className="inline-flex items-center gap-1.5 hover:text-black transition-colors"
           >
             <RiArrowLeftLine size={13} aria-hidden="true" />

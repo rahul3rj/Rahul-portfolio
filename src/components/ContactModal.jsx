@@ -5,6 +5,7 @@ import Image from "next/image";
 import gsap from "gsap";
 import { IconArrowLeft, IconArrowUpRight } from "@tabler/icons-react";
 import { getLenisInstance, releaseActiveScrollLock } from "@/lib/scrollLock";
+import { playUiSound } from "@/lib/uiSound";
 
 const CELL = 6;
 const COLS = 22; // 22 * 6 = 132px submit button width; 6 * 6 = 36px height
@@ -344,6 +345,7 @@ export default function ContactModal() {
     const onKeyDown = (e) => {
       if (e.key === "Escape") {
         e.preventDefault();
+        playUiSound("back");
         handleClose();
         return;
       }
@@ -805,6 +807,8 @@ export default function ContactModal() {
         ref={backdropRef}
         onClick={handleClose}
         aria-hidden="true"
+        data-sound="back"
+        data-sound-hover="none"
         className="absolute inset-0 bg-black/45 backdrop-blur-[10px]"
       />
 
@@ -864,6 +868,7 @@ export default function ContactModal() {
             data-modal-stagger
             type="button"
             aria-label="Close contact form"
+            data-sound="back"
             onClick={handleClose}
             className="absolute top-6 right-5 sm:top-7 sm:right-7 z-20 h-8 w-8 inline-flex items-center justify-center text-black/75 hover:text-black transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-black"
           >
@@ -1138,6 +1143,7 @@ export default function ContactModal() {
                   <div className="mt-auto pt-5 flex items-center justify-between gap-4">
                     <button
                       type="button"
+                      data-sound="back"
                       onClick={handleBack}
                       className="inline-flex items-center gap-1.5 font-mono text-[10px] sm:text-[11px] tracking-[0.04em] text-black/65 hover:text-black transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-black"
                     >
