@@ -11,10 +11,10 @@ import {
 } from "@/lib/scrollLock";
 
 const HERO_IMAGES = [
-  { src: "/hero/layer3.png", weight: 52 },
-  { src: "/hero/layer1.png", weight: 20 },
-  { src: "/about/vedioSection.png", weight: 12 },
-  { src: "/hero/layer2.png", weight: 10 },
+  { src: "/hero/layer3.webp", weight: 18 },
+  { src: "/hero/layer1.png", weight: 34 },
+  { src: "/about/vedioSection.png", weight: 24 },
+  { src: "/hero/layer2.png", weight: 18 },
 ];
 
 const NAV_ASSETS = [

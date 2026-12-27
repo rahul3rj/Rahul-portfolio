@@ -220,7 +220,7 @@ export default function Hero({ pushRef, cardRef: externalCardRef, parallaxScaleR
             className="pointer-events-none absolute left-[-16px] right-[-16px] bottom-[-10px] h-[56%] sm:h-[62%] md:left-[-24px] md:right-[-24px] md:bottom-[-14px] md:h-[82.5%] will-change-transform"
           >
             <Image
-              src="/hero/layer3.png"
+              src="/hero/layer3.webp"
               alt=""
               fill
               sizes="110vw"
