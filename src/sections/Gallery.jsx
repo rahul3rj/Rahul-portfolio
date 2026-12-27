@@ -129,6 +129,7 @@ export default function Gallery() {
       aria-label="Interactive 3D project gallery — drag or use arrow keys to explore"
       className="relative h-[125svh] min-h-[640px] w-full pointer-events-none motion-reduce:h-[100svh]"
     >
+      <h2 className="sr-only">Project Visual Gallery</h2>
       <div
         tabIndex={isVisible ? 0 : -1}
         onKeyDown={handleKeyDown}

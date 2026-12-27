@@ -1034,6 +1034,7 @@ export default function Projects() {
       ref={sectionRef}
       className="relative z-20 -mt-[2px] min-h-[100svh] w-full bg-white text-black overflow-clip motion-reduce:rounded-b-[28px] flex flex-col justify-center px-6 md:px-10 lg:px-12 pt-24 pb-28 md:pt-28 md:pb-32 lg:pb-36"
     >
+      <h2 className="sr-only">Selected Projects</h2>
       <div className="relative z-10 w-full lg:pr-10">
         <div ref={scaleBoxRef} className="relative w-full">
           <div ref={scaleStageRef} className="relative w-full origin-top-left">

@@ -751,6 +751,7 @@ export default function Skills() {
       ref={sectionRef}
       className="relative z-20 min-h-[100svh] w-full bg-white text-black overflow-clip motion-reduce:rounded-t-[28px] flex flex-col items-center justify-center px-6 md:px-10 lg:px-8 xl:px-12 pt-20 pb-14 lg:pt-20 lg:pb-12"
     >
+      <h2 className="sr-only">Technologies, Tools &amp; AI Harnesses</h2>
       <div
         ref={scaleBoxRef}
         className="relative z-10 w-full flex justify-center lg:pr-6 xl:pr-8"

@@ -74,6 +74,7 @@ export default function About({ mediaRef }) {
 
   return (
     <section className="relative h-full w-full bg-white text-black overflow-hidden flex flex-col justify-center px-6 md:px-10 lg:px-12 pt-20 pb-8 md:pt-24 md:pb-10">
+      <h2 className="sr-only">About Rahul Jha</h2>
       {/* Main 2-column About grid (65% showcase media / 30% bio) */}
       <div className="relative z-10 w-full grid grid-cols-1 lg:grid-cols-[minmax(0,65fr)_minmax(0,30fr)] gap-5 lg:gap-4 items-end lg:pr-10">
         {/* Left column: caption header + showcase media */}

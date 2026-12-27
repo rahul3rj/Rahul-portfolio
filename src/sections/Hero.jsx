@@ -175,7 +175,7 @@ export default function Hero({ pushRef, cardRef: externalCardRef, parallaxScaleR
       ref={heroRef}
       className="relative h-[100svh] min-h-[640px] w-full overflow-hidden bg-black isolate select-none"
     >
-      <h1 className="sr-only">Rahul Jha</h1>
+      <h1 className="sr-only">Rahul Jha — Full-Stack Developer &amp; Designer</h1>
 
       {/* z-10: top-left intro caption + teaser card (layer3 tips overlap its bottom edge) */}
       <div
