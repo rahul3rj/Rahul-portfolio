@@ -184,23 +184,25 @@ export default function Hero({ pushRef, cardRef: externalCardRef, parallaxScaleR
       >
         <div className="flex items-start justify-between gap-3 mb-2">
           <p className="text-xs sm:text-[13px] lg:text-sm leading-[1.4] text-white/90 font-medium">
-            Quiet creator, bringing ideas to life,
+            Full-stack developer, turning ideas
             <br />
-            through motion, detail and softness.
+            into well-crafted web &amp; AI products.
           </p>
           <span className="font-mono text-[11px] sm:text-xs tracking-wider text-white/80 shrink-0">
             [ 01 ]
           </span>
         </div>
-        <div className="relative aspect-[1251/698] w-full overflow-hidden">
-          <Image
-            src="/about/vedioSection.png"
-            alt="Featured project preview"
-            fill
-            sizes="(max-width: 768px) 240px, 320px"
-            loading="eager"
-            unoptimized
-            className="object-cover"
+        <div className="relative aspect-[1251/698] w-full overflow-hidden bg-black">
+          <video
+            src="/Rahul-Showreel.mp4"
+            autoPlay
+            loop
+            muted
+            playsInline
+            disablePictureInPicture
+            preload="auto"
+            aria-label="Rahul Jha showreel"
+            className="block h-full w-full object-cover"
           />
         </div>
       </div>

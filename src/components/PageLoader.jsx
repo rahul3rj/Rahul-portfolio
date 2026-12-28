@@ -11,10 +11,9 @@ import {
 } from "@/lib/scrollLock";
 
 const HERO_IMAGES = [
-  { src: "/hero/layer3.webp", weight: 18 },
-  { src: "/hero/layer1.png", weight: 34 },
-  { src: "/about/vedioSection.png", weight: 24 },
-  { src: "/hero/layer2.png", weight: 18 },
+  { src: "/hero/layer3.webp", weight: 24 },
+  { src: "/hero/layer1.png", weight: 44 },
+  { src: "/hero/layer2.png", weight: 26 },
 ];
 
 const NAV_ASSETS = [
@@ -602,7 +601,7 @@ export default function PageLoader() {
 
           <div className="mt-4 flex items-center justify-between gap-3">
             <span className="text-[11px] text-black/45">
-              Quiet creator — motion, detail &amp; softness.
+              Full-stack developer — web, craft &amp; AI.
             </span>
             <span
               ref={assetsCountRef}

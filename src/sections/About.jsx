@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import {
   RiGithubFill,
@@ -84,9 +83,9 @@ export default function About({ mediaRef }) {
               data-media-caption
               className="text-xs sm:text-[13px] lg:text-sm leading-[1.35] text-black font-medium"
             >
-              Quiet creator, bringing ideas to life,
+              Full-stack developer, turning ideas
               <br />
-              through motion, detail and softness.
+              into well-crafted web &amp; AI products.
             </p>
             <span
               data-media-index
@@ -106,16 +105,18 @@ export default function About({ mediaRef }) {
 
             <div
               ref={mediaRef}
-              className="relative h-full w-full overflow-hidden z-10"
+              className="relative h-full w-full overflow-hidden z-10 bg-black"
             >
-              <Image
-                src="/about/vedioSection.png"
-                alt="Featured project showcase — OS"
-                fill
-                sizes="(max-width: 1024px) 92vw, 64vw"
-                loading="eager"
-                unoptimized
-                className="object-cover"
+              <video
+                src="/Rahul-Showreel.mp4"
+                autoPlay
+                loop
+                muted
+                playsInline
+                disablePictureInPicture
+                preload="auto"
+                aria-label="Rahul Jha showreel"
+                className="block h-full w-full object-cover"
               />
             </div>
           </div>
